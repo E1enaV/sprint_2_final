@@ -1,9 +1,8 @@
 package service;
 
-import model.Food;
+import model.*;
 
 public class ShoppingCart {
-
     private Food[] products;
 
     public ShoppingCart(Food[] products) {
@@ -13,8 +12,8 @@ public class ShoppingCart {
     // Получить общую сумму товаров в корзине без скидки
     public double getTotalPrice() {
         double result = 0.0;
-        for (Food products : products) {
-            result += products.getAmount() * products.getPrice();
+        for (Food product : products) {
+            result += product.getAmount() * product.getPrice();
         }
         return result;
     }
@@ -22,9 +21,9 @@ public class ShoppingCart {
     // Получить общую сумму товаров в корзине со скидкой
     public double getTotalPriceDiscount() {
         double result = 0.0;
-        for (Food products : products) {
-            double priceWithoutDiscount = products.getAmount() * products.getPrice();
-            double discount = products.getDiscount();
+        for (Food product : products) {
+            double priceWithoutDiscount = product.getAmount() * product.getPrice();
+            double discount = product.getDiscount();
             priceWithoutDiscount *= 1 - discount / 100;
             result += priceWithoutDiscount;
         }
@@ -34,9 +33,9 @@ public class ShoppingCart {
     // Получить общую сумму всех вегетарианских продуктов в корзине без скидки
     public double getTotalVegetarianPrice() {
         double result = 0.0;
-        for (Food products : products) {
-            if (products.isVegetarian()) {
-                result += products.getAmount() * products.getPrice();
+        for (Food product : products) {
+            if (product.isVegetarian()) {
+                result += product.getAmount() * product.getPrice();
             }
         }
         return result;
